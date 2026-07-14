@@ -5,4 +5,4 @@
 # publish and version-guard all no-op until you're ready. `./tools.sh
 # setup_publish` flips it to `true` as the last setup step (once your Modrinth /
 # CurseForge projects exist). Flip it back to `false` any time to pause CI.
-false
+true

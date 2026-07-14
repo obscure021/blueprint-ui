@@ -35,8 +35,8 @@ env:
   # TODO: replace with the Blueprint UI Modrinth + CurseForge project IDs
   # (create the projects first, then paste their IDs here). One project per
   # platform serves every Minecraft version.
-  MODRINTH_ID: 
-  CURSEFORGE_ID: ''
+  MODRINTH_ID: HL5XcMbW
+  CURSEFORGE_ID: '1610041'
 
 jobs:
   gate:
