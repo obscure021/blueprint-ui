@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "blueprint-ui",
+  "version": "${version}",
+  "name": "Blueprint UI",
+  "description": "A library project that introduces a JSX like syntax to work with Screens",
+  "authors": [
+    "obscure"
+  ],
+  "contact": {
+    "homepage": "https://github.com/obscure021/blueprint-ui",
+    "sources": "https://github.com/obscure021/blueprint-ui",
+    "issues": "https://github.com/obscure021/blueprint-ui/issues"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/blueprint-ui/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.obscure.blueprintui.client.BlueprintUIClient"
+    ],
+    "modmenu": [
+      "com.obscure.blueprintui.client.config.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "blueprint-ui.mixins.json",
+    {
+      "config": "blueprint-ui.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "cloth-config": ">=26.2.155"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
