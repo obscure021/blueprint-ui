@@ -1,12 +1,15 @@
 package com.obscure.blueprintui.client.renderer.widgets;
 
+import com.obscure.blueprintui.client.renderer.abstracts.Widget;
+import com.obscure.blueprintui.client.renderer.args.ContainerArgs;
 import com.obscure.blueprintui.client.renderer.args.LabelArgs;
-import net.minecraft.world.level.block.state.properties.Property;
 
 public class Widgets
 {
-    public static LabelWidget Label(LabelArgs args)
+    public static LabelWidget Label(LabelArgs args) { return new LabelWidget(args); }
+
+    public static ContainerWidget Container(ContainerArgs args, Widget<?>... children)
     {
-        return new LabelWidget(args);
+        return new ContainerWidget(args, children);
     }
 }

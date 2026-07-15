@@ -12,10 +12,7 @@ public final class LabelArgs extends WidgetArgs<LabelArgs>
 
     private LabelArgs() { super(); }
 
-    public static LabelArgs builder()
-    {
-        return new LabelArgs();
-    }
+    public static LabelArgs builder() { return new LabelArgs(); }
 
     /* GETTERS & SETTERS */
 

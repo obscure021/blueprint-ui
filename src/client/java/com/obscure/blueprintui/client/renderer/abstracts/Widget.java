@@ -7,11 +7,8 @@ public abstract class Widget<A extends WidgetArgs<A>>
 {
     private BlueprintScreen screen;
     private Widget<?> parent;
-    private Widget<?> child;
 
-    private A args;
-
-    private Widget() { }
+    private final A args;
 
     public Widget(A args)
     {
