@@ -11,7 +11,12 @@ import org.jetbrains.annotations.NotNull;
 
 public class LabelWidget extends Widget
 {
-    public LabelWidget(Property<?, ?>... properties) { super(properties); }
+    public LabelWidget(TextProperty textProperty, PositionProperty positionProperty, Property<?, ?>... properties)
+    {
+        super(properties);
+        addProp(textProperty);
+        addProp(positionProperty);
+    }
 
     @Override
     public void render(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta)
@@ -21,11 +26,11 @@ public class LabelWidget extends Widget
 
     /* Props */
 
-    public PositionVector getPosition() { return getProperty(PositionProperty.class).get(); }
+    public PositionVector getPosition() { return getPropValue(PositionProperty.class).orElseThrow(); }
 
-    public String getText() { return getProperty(TextProperty.class).get(); }
+    public String getText() { return getPropValue(TextProperty.class).orElseThrow(); }
 
-    public void setText(String newText) { getProperty(TextProperty.class).set(newText); }
+    public void setText(final String newText) { getProp(TextProperty.class).map(prop -> prop.set(newText)); }
 
     /* GETTERS & SETTERS */
 }

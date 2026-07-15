@@ -5,6 +5,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public abstract class Widget
 {
@@ -19,7 +20,7 @@ public abstract class Widget
     public Widget(Property<?, ?>... properties)
     {
         for (Property<?, ?> property : properties)
-            addProperty(property);
+            addProp(property);
     }
 
     public void mount(BlueprintScreen screen) { this.screen = screen; }
@@ -28,7 +29,14 @@ public abstract class Widget
 
     /* PROPERTIES */
 
-    public <P extends Property<?, ?>> void addProperty(P prop) { this.properties.put(prop.getClass(), prop); }
+    public <P extends Property<?, ?>> void addProp(P prop) { this.properties.put(prop.getClass(), prop); }
 
-    public <P extends Property<?, ?>> P getProperty(Class<P> type) { return type.cast(this.properties.get(type)); }
+    public <P extends Property<?, ?>> Optional<P> getProp(Class<P> type)
+    { return Optional.ofNullable(type.cast(this.properties.get(type))); }
+
+    public <T, P extends Property<T, ?>> Optional<T> getPropValue(Class<P> type)
+    {
+        return Optional.ofNullable(type.cast(this.properties.get(type)))
+                .map(Property::get);
+    }
 }
