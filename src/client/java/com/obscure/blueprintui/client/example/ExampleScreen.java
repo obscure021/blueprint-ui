@@ -21,15 +21,15 @@ public class ExampleScreen extends BlueprintScreen
         return Container(
                 ContainerArgs.builder(),
                 Label(
-                        LabelArgs.builder()
-                                .setText("test")
-                                .setColor(Color.CYAN)
+                    LabelArgs.builder()
+                        .setText("test")
+                        .setColor(Color.CYAN)
                 ),
                 Label(
-                        LabelArgs.builder()
-                                .setY(20)
-                                .setText("second")
-                                .setColor(Color.CYAN)
+                    LabelArgs.builder()
+                        .setY(20)
+                        .setText("second")
+                        .setColor(Color.CYAN)
                 )
         );
         //@formatter:on

@@ -62,7 +62,6 @@ Where docs live (don't scatter new instruction files in the repo root):
 
 * **This file** (`.github/copilot-instructions.md`) — working strategy. Stays in `.github/`.
 * **`CLAUDE.md`** (repo root) — commands + big-picture architecture for AI agents.
-* **`ui-plan.md`** (repo root) — the Blueprint DSL design spec (target API, node model, reconciler).
 * **`INSTRUCTIONS.GIT.md`** (repo root) — branch / versioning / release model.
 * **`README.md`** (repo root) — upstream Fabric mod *template* docs; largely stale for Blueprint work.
 * **`.llm/`** — architecture and other design/instruction docs. **Create this folder
@@ -70,7 +69,7 @@ Where docs live (don't scatter new instruction files in the repo root):
   rather than at the repo root.
 
 **Keep docs from going stale:** every doc that tracks the codebase (`.llm/**`,
-`CLAUDE.md`, `ui-plan.md`, and this file) carries a date. When you change code
+`CLAUDE.md`, and this file) carries a date. When you change code
 that a doc describes, update the doc and bump its date in the same pass. Mark
 parked features `DISABLED` with a date rather than deleting their docs.
 

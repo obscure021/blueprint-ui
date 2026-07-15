@@ -8,14 +8,13 @@ The committed, pushable working instructions. It states the essentials and point
 to the detailed sources of truth (keep those authoritative):
 
 - **`.github/copilot-instructions.md`** — full working strategy.
-- **`ui-plan.md`** (repo root) — the Blueprint DSL design spec (target API, node model, reconciler).
 - **`.llm/`** — architecture and other design/agent docs. **Create this folder as needed**; put new docs under `.llm/<name>/`, not at the repo root.
 - **`INSTRUCTIONS.GIT.md`** (repo root) — branch / versioning / release model.
 - **`README.md`** (repo root) — upstream Fabric mod *template* docs; largely stale for Blueprint work.
 
 ## What this is
 
-**Blueprint UI** is a **client-side Fabric library mod** whose goal is **Blueprint**, a JSX-like declarative UI DSL for building Minecraft `Screen`s in plain Java (static factories, varargs, records, lambdas — no codegen). **The DSL is not built yet**: `ui-plan.md` is the full design spec; the current `src/` is only the mod scaffold — `BlueprintUI` (shared `MOD_ID`/logger), `BlueprintUIClient` (client entrypoint, registers Cloth `AutoConfig`), and the `config/` Cloth Config + Mod Menu integration. The mod/package is `com.obscure.blueprintui` (ui-plan.md's examples say `com.obscure.blueprint` — follow the actual `blueprintui`).
+**Blueprint UI** is a **client-side Fabric library mod** whose goal is **Blueprint**, a JSX-like declarative UI DSL for building Minecraft `Screen`s in Java.
 
 ## Stack
 
@@ -52,4 +51,4 @@ to the detailed sources of truth (keep those authoritative):
 
 ## Keep docs fresh
 
-Every doc that tracks the codebase (this file, `.github/copilot-instructions.md`, `ui-plan.md`, `.llm/**`) carries a date. When you change code a doc describes, update the doc and bump its date in the same pass. Park features as `DISABLED` with a date instead of deleting their docs.
+Every doc that tracks the codebase (this file, `.github/copilot-instructions.md`, `.llm/**`) carries a date. When you change code a doc describes, update the doc and bump its date in the same pass. Park features as `DISABLED` with a date instead of deleting their docs.
