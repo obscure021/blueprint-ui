@@ -7,9 +7,9 @@ import org.jspecify.annotations.NonNull;
 
 public abstract class BlueprintScreen extends Screen
 {
-    private Widget root;
+    private Widget<?> root;
 
-    protected abstract Widget root();
+    protected abstract Widget<?> root();
 
     protected BlueprintScreen(Component title) { super(title); }
 
