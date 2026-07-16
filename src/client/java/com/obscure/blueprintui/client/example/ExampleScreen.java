@@ -2,7 +2,9 @@ package com.obscure.blueprintui.client.example;
 
 import com.obscure.blueprintui.client.renderer.abstracts.BlueprintScreen;
 import com.obscure.blueprintui.client.renderer.abstracts.Widget;
-import com.obscure.blueprintui.client.renderer.widgets.Direction;
+import com.obscure.blueprintui.client.renderer.widgets.ContainerWidget.AlignItems;
+import com.obscure.blueprintui.client.renderer.widgets.ContainerWidget.Direction;
+import com.obscure.blueprintui.client.renderer.widgets.ContainerWidget.JustifyContent;
 import com.obscure.blueprintui.client.utils.Color;
 import net.minecraft.network.chat.Component;
 
@@ -17,10 +19,19 @@ public class ExampleScreen extends BlueprintScreen
     protected Widget<?> root()
     {
         //@formatter:off
-        return Container().direction(Direction.ROW).children(
-                Label().text("first").color(Color.CYAN),
-                Label().text("second").color(Color.CYAN)
-        );
+        return Container().direction(Direction.COLUMN)
+                .justifyContent(JustifyContent.CENTER)
+                .alignItems(AlignItems.CENTER)
+                .gap(6)
+                .children(
+                        Label().text("first")
+                                .padding(8)
+                                .textColor(Color.YELLOW)
+                                .drawShadow(false)
+                                .backgroundColor(Color.RED),
+                        Label().text("second")
+                                .textColor(Color.CYAN)
+                );
         //@formatter:on
     }
 }
@@ -38,10 +49,10 @@ return Container
     .children(
         Label
             .text("test")
-            .color(Color.CYAN),
+            .textColor(Color.CYAN),
         Label
             .text("second")
-            .color(Color.RED)
+            .textColor(Color.RED)
             .margin(1)
     );
 */

@@ -9,12 +9,28 @@ import org.jetbrains.annotations.NotNull;
 public class LabelWidget extends Widget<LabelWidget>
 {
     private String text;
-    private Color color;
+    private Color textColor = Color.BLACK;
+    private Color backgroundColor = Color.TRANSPARENT;
+    private boolean drawShadow = true;
 
     @Override
     public void render(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta)
     {
-        graphics.text(Minecraft.getInstance().font, text(), getLayout().getX(), getLayout().getY(), color().asInt());
+        graphics.fill(
+                getBounds().getX(),
+                getBounds().getY(),
+                getBounds().getX() + getBounds().getWidth(),
+                getBounds().getY() + getBounds().getHeight(),
+                backgroundColor().asInt()
+        );
+        graphics.text(
+                Minecraft.getInstance().font,
+                text(),
+                getContentX(),
+                getContentY(),
+                textColor().asInt(),
+                drawShadow()
+        );
     }
 
     @Override
@@ -23,12 +39,15 @@ public class LabelWidget extends Widget<LabelWidget>
         return new Size(Minecraft.getInstance().font.width(text), Minecraft.getInstance().font.lineHeight);
     }
 
-    @Override
-    public Layout layout() { return getLayout(); }
-
     /* GETTERS & SETTERS */
 
     public String text() { return text; }
+
+    public Color textColor() { return textColor; }
+
+    public Color backgroundColor() { return backgroundColor; }
+
+    public boolean drawShadow() { return drawShadow; }
 
     public LabelWidget text(String text)
     {
@@ -36,11 +55,21 @@ public class LabelWidget extends Widget<LabelWidget>
         return this;
     }
 
-    public Color color() { return color; }
-
-    public LabelWidget color(Color color)
+    public LabelWidget textColor(Color textColor)
     {
-        this.color = color;
+        this.textColor = textColor;
+        return this;
+    }
+
+    public LabelWidget backgroundColor(Color backgroundColor)
+    {
+        this.backgroundColor = backgroundColor;
+        return this;
+    }
+
+    public LabelWidget drawShadow(boolean drawShadow)
+    {
+        this.drawShadow = drawShadow;
         return this;
     }
 }

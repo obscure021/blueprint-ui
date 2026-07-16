@@ -24,8 +24,9 @@ public abstract class BlueprintScreen extends Screen
     public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a)
     {
         super.extractRenderState(graphics, mouseX, mouseY, a);
-        rootWidget.measure();
-        rootWidget.layout();
+        // base widget get full screen
+        rootWidget.getBounds().setWidth(this.width).setHeight(this.height);
+        rootWidget.layoutChildren();
         rootWidget.render(graphics, mouseX, mouseY, a);
     }
 }
