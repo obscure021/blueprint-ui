@@ -2,8 +2,6 @@ package com.obscure.blueprintui.client.example;
 
 import com.obscure.blueprintui.client.renderer.abstracts.BlueprintScreen;
 import com.obscure.blueprintui.client.renderer.abstracts.Widget;
-import com.obscure.blueprintui.client.renderer.args.ContainerArgs;
-import com.obscure.blueprintui.client.renderer.args.LabelArgs;
 import com.obscure.blueprintui.client.utils.Color;
 import net.minecraft.network.chat.Component;
 
@@ -18,19 +16,9 @@ public class ExampleScreen extends BlueprintScreen
     protected Widget<?> root()
     {
         //@formatter:off
-        return Container(
-                ContainerArgs.builder(),
-                Label(
-                    LabelArgs.builder()
-                        .setText("test")
-                        .setColor(Color.CYAN)
-                ),
-                Label(
-                    LabelArgs.builder()
-                        .setY(20)
-                        .setText("second")
-                        .setColor(Color.CYAN)
-                )
+        return Container().children(
+                Label().x(10).y(10).text("first").color(Color.CYAN),
+                Label().x(10).y(30).text("second").color(Color.CYAN)
         );
         //@formatter:on
     }
