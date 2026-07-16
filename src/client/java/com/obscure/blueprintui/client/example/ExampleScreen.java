@@ -35,3 +35,23 @@ public class ExampleScreen extends BlueprintScreen
         //@formatter:on
     }
 }
+/*
+REFERENCE:
+
+return Widget
+    .arg1(...)
+    .arg2(...)
+    .layout(margin(1, 1, 1, 1), padding(2, 2, 2, 2))
+
+return Container
+    .direction(Direction.Row)
+    .children(
+        Label
+            .text("test")
+            .color(Color.CYAN),
+        Label
+            .text("second")
+            .color(Color.RED)
+            .layout(margin(1))
+    );
+*/

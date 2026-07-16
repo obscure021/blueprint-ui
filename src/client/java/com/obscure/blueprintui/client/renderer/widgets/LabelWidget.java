@@ -8,10 +8,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class LabelWidget extends Widget<LabelArgs>
 {
-    public LabelWidget(LabelArgs args)
-    {
-        super(args);
-    }
+    public LabelWidget(LabelArgs args) { super(args); }
 
     @Override
     public void render(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta)

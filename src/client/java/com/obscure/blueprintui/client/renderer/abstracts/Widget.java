@@ -10,16 +10,15 @@ public abstract class Widget<A extends WidgetArgs<A>>
 
     private final A args;
 
-    public Widget(A args)
-    {
-        this.args = args;
-    }
+    public Widget(A args) { this.args = args; }
 
     public void mount(BlueprintScreen screen) { this.screen = screen; }
 
     public abstract void render(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta);
 
-    /* Args */
+    /* GETTERS */
 
     public A getArgs() { return args; }
+
+    public BlueprintScreen getScreen() { return screen; }
 }
