@@ -7,7 +7,7 @@ import org.jspecify.annotations.NonNull;
 
 public abstract class BlueprintScreen extends Screen
 {
-    private Widget<?> root;
+    private Widget<?> rootWidget;
 
     protected abstract Widget<?> root();
 
@@ -16,14 +16,16 @@ public abstract class BlueprintScreen extends Screen
     @Override
     protected void init()
     {
-        this.root = root();
-        root.mount(this);
+        this.rootWidget = root();
+        rootWidget.mount(this);
     }
 
     @Override
     public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a)
     {
         super.extractRenderState(graphics, mouseX, mouseY, a);
-        root.render(graphics, mouseX, mouseY, a);
+        rootWidget.measure();
+        rootWidget.layout();
+        rootWidget.render(graphics, mouseX, mouseY, a);
     }
 }

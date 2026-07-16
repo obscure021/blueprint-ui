@@ -2,6 +2,7 @@ package com.obscure.blueprintui.client.example;
 
 import com.obscure.blueprintui.client.renderer.abstracts.BlueprintScreen;
 import com.obscure.blueprintui.client.renderer.abstracts.Widget;
+import com.obscure.blueprintui.client.renderer.widgets.Direction;
 import com.obscure.blueprintui.client.utils.Color;
 import net.minecraft.network.chat.Component;
 
@@ -16,9 +17,9 @@ public class ExampleScreen extends BlueprintScreen
     protected Widget<?> root()
     {
         //@formatter:off
-        return Container().children(
-                Label().x(10).y(10).text("first").color(Color.CYAN),
-                Label().x(10).y(30).text("second").color(Color.CYAN)
+        return Container().direction(Direction.ROW).children(
+                Label().text("first").color(Color.CYAN),
+                Label().text("second").color(Color.CYAN)
         );
         //@formatter:on
     }
@@ -29,7 +30,8 @@ REFERENCE:
 return Widget
     .arg1(...)
     .arg2(...)
-    .layout(margin(1, 1, 1, 1), padding(2, 2, 2, 2))
+    .margin(1, 1, 1, 1)
+    .padding(2, 2, 2, 2)
 
 return Container
     .direction(Direction.Row)
@@ -40,6 +42,6 @@ return Container
         Label
             .text("second")
             .color(Color.RED)
-            .layout(margin(1))
+            .margin(1)
     );
 */
