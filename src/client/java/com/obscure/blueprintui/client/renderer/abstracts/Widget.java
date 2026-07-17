@@ -4,6 +4,9 @@ import com.obscure.blueprintui.client.renderer.math.Bounds;
 import com.obscure.blueprintui.client.renderer.math.Insets;
 import com.obscure.blueprintui.client.renderer.math.Size;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -40,13 +43,37 @@ public abstract class Widget<T extends Widget<T>>
 
     /* ABSTRACTS */
 
+    public void init() { }
+
     public abstract void render(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta);
 
     public abstract Size measure();
 
     public void layoutChildren() { }
 
+    /* INPUT */
+
+    public boolean mouseClicked(MouseButtonEvent event) { return false; }
+
+    public boolean mouseReleased(MouseButtonEvent event) { return false; }
+
+    public void mouseMoved(double mouseX, double mouseY) { }
+
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) { return false; }
+
+    public boolean keyPressed(KeyEvent event) { return false; }
+
+    public boolean keyReleased(KeyEvent event) { return false; }
+
+    public boolean charTyped(CharacterEvent event) { return false; }
+
     /* HELPERS */
+
+    public boolean contains(double x, double y)
+    {
+        return x >= bounds.getX() && x < bounds.getX() + bounds.getWidth()
+                && y >= bounds.getY() && y < bounds.getY() + bounds.getHeight();
+    }
 
     public final Size prefferredSize()
     {

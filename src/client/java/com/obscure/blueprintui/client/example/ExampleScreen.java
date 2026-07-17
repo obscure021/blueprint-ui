@@ -9,30 +9,42 @@ import com.obscure.blueprintui.client.renderer.widgets.ContainerWidget.JustifyCo
 import com.obscure.blueprintui.client.utils.Color;
 import net.minecraft.network.chat.Component;
 
-import static com.obscure.blueprintui.client.renderer.widgets.Widgets.Container;
-import static com.obscure.blueprintui.client.renderer.widgets.Widgets.Label;
+import static com.obscure.blueprintui.client.renderer.widgets.Widgets.*;
 
 public class ExampleScreen extends BlueprintScreen
 {
+    private int counter = 0;
+
     public ExampleScreen() { super(Component.literal("Example")); }
 
     @Override
     protected Widget<?> root()
     {
         //@formatter:off
-        return Container().direction(Direction.COLUMN)
+        return Container()
+                .direction(Direction.COLUMN)
                 .justifyContent(JustifyContent.CENTER)
                 .alignItems(AlignItems.CENTER)
                 .children(
-                        Label().text("first")
-                                .padding(Insets.from(8, 2))
-                                .textColor(Color.YELLOW)
-                                .drawShadow(false)
-                                .backgroundColor(Color.RED),
-                        Label().text("second")
-                                .margin(Insets.from(8,0,0,0))
-                                .backgroundColor(Color.RED)
-                                .textColor(Color.CYAN)
+                        Label()
+                            .text(String.valueOf(counter))
+                            .padding(Insets.from(8, 2))
+                            .textColor(Color.YELLOW)
+                            .drawShadow(false)
+                            .backgroundColor(Color.RED), //
+                        Container()
+                            .direction(Direction.ROW).children(
+                                Button()
+                                    .text("Increment")
+                                    .onPress(() -> {
+                                        counter++;
+                                        rebuild();
+                                    }), //
+                                Button()
+                                    .text("Disabled")
+                                    .enabled(false)
+                                    .margin(Insets.from(8, 0, 0, 0))
+                        )
                 );
         //@formatter:on
     }

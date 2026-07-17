@@ -7,6 +7,9 @@ import com.obscure.blueprintui.client.renderer.math.Insets;
 import com.obscure.blueprintui.client.renderer.math.Size;
 import com.obscure.blueprintui.client.utils.Color;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -41,6 +44,74 @@ public class ContainerWidget extends Widget<ContainerWidget>
                 color().asInt()
         );
         this.children.forEach((a) -> a.render(graphics, mouseX, mouseY, delta));
+    }
+
+    /* INPUT */
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.mouseClicked(event)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.mouseReleased(event)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void mouseMoved(double mouseX, double mouseY)
+    {
+        this.children.forEach(child -> child.mouseMoved(mouseX, mouseY));
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.keyPressed(event)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean keyReleased(KeyEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.keyReleased(event)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean charTyped(CharacterEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.charTyped(event)) return true;
+        }
+        return false;
     }
 
     @Override
