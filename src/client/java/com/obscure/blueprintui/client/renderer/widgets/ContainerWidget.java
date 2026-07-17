@@ -2,6 +2,10 @@ package com.obscure.blueprintui.client.renderer.widgets;
 
 import com.obscure.blueprintui.client.renderer.abstracts.BlueprintScreen;
 import com.obscure.blueprintui.client.renderer.abstracts.Widget;
+import com.obscure.blueprintui.client.renderer.math.Bounds;
+import com.obscure.blueprintui.client.renderer.math.Insets;
+import com.obscure.blueprintui.client.renderer.math.Size;
+import com.obscure.blueprintui.client.utils.Color;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jetbrains.annotations.NotNull;
 
@@ -17,6 +21,7 @@ public class ContainerWidget extends Widget<ContainerWidget>
     private JustifyContent justifyContent = JustifyContent.START;
     private AlignItems alignItems = AlignItems.START;
     private int gap = 0;
+    private Color color = Color.TRANSPARENT;
 
     @Override
     public void mount(BlueprintScreen screen, Widget<?> parent)
@@ -28,6 +33,13 @@ public class ContainerWidget extends Widget<ContainerWidget>
     @Override
     public void render(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta)
     {
+        graphics.fill(
+                getBounds().getX(),
+                getBounds().getY(),
+                getBounds().getX() + getBounds().getWidth(),
+                getBounds().getY() + getBounds().getHeight(),
+                color().asInt()
+        );
         this.children.forEach((a) -> a.render(graphics, mouseX, mouseY, delta));
     }
 
@@ -243,13 +255,21 @@ public class ContainerWidget extends Widget<ContainerWidget>
 
     public List<Widget<?>> children() { return children; }
 
+    public Direction direction() { return direction; }
+
+    public JustifyContent justifyContent() { return justifyContent; }
+
+    public AlignItems alignItems() { return alignItems; }
+
+    public int gap() { return gap; }
+
+    public Color color() { return color; }
+
     public ContainerWidget children(Widget<?>... children)
     {
         Collections.addAll(this.children, children);
         return this;
     }
-
-    public Direction direction() { return direction; }
 
     public ContainerWidget direction(Direction direction)
     {
@@ -257,15 +277,11 @@ public class ContainerWidget extends Widget<ContainerWidget>
         return this;
     }
 
-    public JustifyContent justifyContent() { return justifyContent; }
-
     public ContainerWidget justifyContent(JustifyContent justifyContent)
     {
         this.justifyContent = justifyContent;
         return this;
     }
-
-    public AlignItems alignItems() { return alignItems; }
 
     public ContainerWidget alignItems(AlignItems alignItems)
     {
@@ -273,11 +289,15 @@ public class ContainerWidget extends Widget<ContainerWidget>
         return this;
     }
 
-    public int gap() { return gap; }
-
     public ContainerWidget gap(int gap)
     {
         this.gap = gap;
+        return this;
+    }
+
+    public ContainerWidget color(Color color)
+    {
+        this.color = color;
         return this;
     }
 

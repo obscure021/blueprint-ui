@@ -1,6 +1,7 @@
 package com.obscure.blueprintui.client.renderer.widgets;
 
 import com.obscure.blueprintui.client.renderer.abstracts.Widget;
+import com.obscure.blueprintui.client.renderer.math.Size;
 import com.obscure.blueprintui.client.utils.Color;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

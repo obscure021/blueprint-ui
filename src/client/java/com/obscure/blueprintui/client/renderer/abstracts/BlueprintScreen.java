@@ -14,11 +14,7 @@ public abstract class BlueprintScreen extends Screen
     protected BlueprintScreen(Component title) { super(title); }
 
     @Override
-    protected void init()
-    {
-        this.rootWidget = root();
-        rootWidget.mount(this);
-    }
+    protected void init() { rebuild(); }
 
     @Override
     public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a)
@@ -28,5 +24,13 @@ public abstract class BlueprintScreen extends Screen
         rootWidget.getBounds().setWidth(this.width).setHeight(this.height);
         rootWidget.layoutChildren();
         rootWidget.render(graphics, mouseX, mouseY, a);
+    }
+
+    /* STATE */
+
+    public void rebuild()
+    {
+        this.rootWidget = root();
+        rootWidget.mount(this);
     }
 }

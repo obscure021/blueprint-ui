@@ -1,8 +1,13 @@
 package com.obscure.blueprintui.client.renderer.abstracts;
 
+import com.obscure.blueprintui.client.renderer.math.Bounds;
+import com.obscure.blueprintui.client.renderer.math.Insets;
+import com.obscure.blueprintui.client.renderer.math.Size;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Consumer;
 
 public abstract class Widget<T extends Widget<T>>
 {
@@ -59,7 +64,7 @@ public abstract class Widget<T extends Widget<T>>
 
     public int getContentHeight() { return getBounds().getHeight() - padding.calcVertical(); }
 
-    /* GETTERS & SETTERS */
+    /* GETTERS */
 
     public BlueprintScreen getScreen() { return screen; }
 
@@ -67,7 +72,7 @@ public abstract class Widget<T extends Widget<T>>
 
     public Bounds getBounds() { return bounds; }
 
-    public Insets getMargin() { return margin; }
+    /* PROPERTIES */
 
     public int getGrow() { return grow; }
 
@@ -79,25 +84,19 @@ public abstract class Widget<T extends Widget<T>>
 
     public int getMinWidth() { return minWidth; }
 
+    public Insets getMargin() { return margin; }
+
     public Insets getPadding() { return padding; }
 
-    public T margin(int all) { return margin(all, all, all, all); }
-
-    public T margin(int vertical, int horizontal) { return margin(vertical, horizontal, vertical, horizontal); }
-
-    public T margin(int top, int right, int bottom, int left)
+    public T margin(Insets margin)
     {
-        this.margin = new Insets(top, right, bottom, left);
+        this.margin = margin;
         return self();
     }
 
-    public T padding(int all) { return padding(all, all, all, all); }
-
-    public T padding(int vertical, int horizontal) { return padding(vertical, horizontal, vertical, horizontal); }
-
-    public T padding(int top, int right, int bottom, int left)
+    public T padding(Insets padding)
     {
-        this.padding = new Insets(top, right, bottom, left);
+        this.padding = padding;
         return self();
     }
 
@@ -145,60 +144,12 @@ public abstract class Widget<T extends Widget<T>>
 
     /* HELPERS */
 
+    public T apply(Consumer<T> consumer)
+    {
+        consumer.accept(self());
+        return self();
+    }
+
     @SuppressWarnings("unchecked")
     public T self() { return (T) this; }
-
-    public static final class Bounds
-    {
-        private int x;
-        private int y;
-        private int width;
-        private int height;
-
-        public int getX() { return x; }
-
-        public int getY() { return y; }
-
-        public int getWidth() { return width; }
-
-        public int getHeight() { return height; }
-
-        public Bounds setX(int x)
-        {
-            this.x = x;
-            return this;
-        }
-
-        public Bounds setY(int y)
-        {
-            this.y = y;
-            return this;
-        }
-
-        public Bounds setWidth(int width)
-        {
-            this.width = width;
-            return this;
-        }
-
-        public Bounds setHeight(int height)
-        {
-            this.height = height;
-            return this;
-        }
-    }
-
-    public record Insets(int top, int right, int bottom, int left)
-    {
-        public static final Insets ZERO = new Insets(0, 0, 0, 0);
-
-        public int calcHorizontal() { return left + right; }
-
-        public int calcVertical() { return top + bottom; }
-    }
-
-    public record Size(int width, int height)
-    {
-        public static final Size ZERO = new Size(0, 0);
-    }
 }

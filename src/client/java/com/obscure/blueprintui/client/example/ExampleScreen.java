@@ -2,6 +2,7 @@ package com.obscure.blueprintui.client.example;
 
 import com.obscure.blueprintui.client.renderer.abstracts.BlueprintScreen;
 import com.obscure.blueprintui.client.renderer.abstracts.Widget;
+import com.obscure.blueprintui.client.renderer.math.Insets;
 import com.obscure.blueprintui.client.renderer.widgets.ContainerWidget.AlignItems;
 import com.obscure.blueprintui.client.renderer.widgets.ContainerWidget.Direction;
 import com.obscure.blueprintui.client.renderer.widgets.ContainerWidget.JustifyContent;
@@ -22,14 +23,15 @@ public class ExampleScreen extends BlueprintScreen
         return Container().direction(Direction.COLUMN)
                 .justifyContent(JustifyContent.CENTER)
                 .alignItems(AlignItems.CENTER)
-                .gap(6)
                 .children(
                         Label().text("first")
-                                .padding(8)
+                                .padding(Insets.from(8, 2))
                                 .textColor(Color.YELLOW)
                                 .drawShadow(false)
                                 .backgroundColor(Color.RED),
                         Label().text("second")
+                                .margin(Insets.from(8,0,0,0))
+                                .backgroundColor(Color.RED)
                                 .textColor(Color.CYAN)
                 );
         //@formatter:on
