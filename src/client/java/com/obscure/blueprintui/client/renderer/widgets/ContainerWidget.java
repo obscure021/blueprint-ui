@@ -16,11 +16,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class ContainerWidget extends Widget<ContainerWidget>
+public abstract class ContainerWidget<T extends ContainerWidget<T>> extends Widget<T>
 {
     private final List<Widget<?>> children = new ArrayList<>();
 
-    private Direction direction = Direction.COLUMN;
     private JustifyContent justifyContent = JustifyContent.START;
     private AlignItems alignItems = AlignItems.START;
     private int gap = 0;
@@ -46,74 +45,6 @@ public class ContainerWidget extends Widget<ContainerWidget>
         this.children.forEach((a) -> a.render(graphics, mouseX, mouseY, delta));
     }
 
-    /* INPUT */
-
-    @Override
-    public boolean mouseClicked(MouseButtonEvent event)
-    {
-        for (Widget<?> child : children)
-        {
-            if (child.mouseClicked(event)) return true;
-        }
-        return false;
-    }
-
-    @Override
-    public boolean mouseReleased(MouseButtonEvent event)
-    {
-        for (Widget<?> child : children)
-        {
-            if (child.mouseReleased(event)) return true;
-        }
-        return false;
-    }
-
-    @Override
-    public void mouseMoved(double mouseX, double mouseY)
-    {
-        this.children.forEach(child -> child.mouseMoved(mouseX, mouseY));
-    }
-
-    @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY)
-    {
-        for (Widget<?> child : children)
-        {
-            if (child.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) return true;
-        }
-        return false;
-    }
-
-    @Override
-    public boolean keyPressed(KeyEvent event)
-    {
-        for (Widget<?> child : children)
-        {
-            if (child.keyPressed(event)) return true;
-        }
-        return false;
-    }
-
-    @Override
-    public boolean keyReleased(KeyEvent event)
-    {
-        for (Widget<?> child : children)
-        {
-            if (child.keyReleased(event)) return true;
-        }
-        return false;
-    }
-
-    @Override
-    public boolean charTyped(CharacterEvent event)
-    {
-        for (Widget<?> child : children)
-        {
-            if (child.charTyped(event)) return true;
-        }
-        return false;
-    }
-
     @Override
     public Size measure()
     {
@@ -133,8 +64,10 @@ public class ContainerWidget extends Widget<ContainerWidget>
         // spacing between children
         if (children.size() > 1) main += gap * (children.size() - 1);
 
-        return direction == Direction.ROW ? new Size(main, cross) : new Size(cross, main);
+        return sizeOf(main, cross);
     }
+
+    /* LAYOUT */
 
     @Override
     public void layoutChildren()
@@ -144,8 +77,8 @@ public class ContainerWidget extends Widget<ContainerWidget>
         int innerWidth = getContentWidth();
         int innerHeight = getContentHeight();
 
-        int availableMain = direction == Direction.ROW ? innerWidth : innerHeight;
-        int availableCross = direction == Direction.ROW ? innerHeight : innerWidth;
+        int availableMain = alongMain(innerWidth, innerHeight);
+        int availableCross = alongCross(innerWidth, innerHeight);
 
         int childCount = children.size();
         Size[] childSizes = new Size[childCount];
@@ -219,8 +152,8 @@ public class ContainerWidget extends Widget<ContainerWidget>
         int spacing = computeSpacing(free);
 
         // starting points
-        int mainOrigin = (direction == Direction.ROW ? innerX : innerY) + leading;
-        int crossOrigin = direction == Direction.ROW ? innerY : innerX;
+        int mainOrigin = alongMain(innerX, innerY) + leading;
+        int crossOrigin = alongCross(innerX, innerY);
 
         int cursor = mainOrigin;
 
@@ -254,16 +187,7 @@ public class ContainerWidget extends Widget<ContainerWidget>
             // position the child across the main axis
             int mainPos = cursor + mainStartInsets(margin);
 
-            Bounds bounds = child.getBounds();
-
-            if (direction == Direction.ROW)
-            {
-                bounds.setX(mainPos).setY(crossPos).setWidth(childMain).setHeight(childCross);
-            }
-            else
-            {
-                bounds.setX(crossPos).setY(mainPos).setWidth(childCross).setHeight(childMain);
-            }
+            applyBounds(child.getBounds(), mainPos, crossPos, childMain, childCross);
 
             // recursively bounds
             child.layoutChildren();
@@ -272,6 +196,8 @@ public class ContainerWidget extends Widget<ContainerWidget>
             cursor += mainStartInsets(margin) + childMain + mainEndInsets(margin) + spacing;
         }
     }
+
+    /* LAYOUT HELPERS */
 
     private int computeLeadingSpace(int free)
     {
@@ -298,35 +224,105 @@ public class ContainerWidget extends Widget<ContainerWidget>
 
     private int clampMain(Widget<?> child, int value)
     {
-        int min = direction == Direction.ROW ? child.getMinWidth() : child.getMinHeight();
-        int max = direction == Direction.ROW ? child.getMaxWidth() : child.getMaxHeight();
-        return Math.clamp(value, min, max);
+        return Math.clamp(
+                value,
+                alongMain(child.getMinWidth(), child.getMinHeight()),
+                alongMain(child.getMaxWidth(), child.getMaxHeight())
+        );
     }
 
     private int clampCross(Widget<?> child, int value)
     {
-        int min = direction == Direction.ROW ? child.getMinHeight() : child.getMinWidth();
-        int max = direction == Direction.ROW ? child.getMaxHeight() : child.getMaxWidth();
-        return Math.clamp(value, min, max);
+        return Math.clamp(
+                value,
+                alongCross(child.getMinWidth(), child.getMinHeight()),
+                alongCross(child.getMaxWidth(), child.getMaxHeight())
+        );
     }
 
-    private int mainStartInsets(Insets insets) { return direction == Direction.ROW ? insets.left() : insets.top(); }
+    private int mainStartInsets(Insets insets) { return alongMain(insets.left(), insets.top()); }
 
-    private int mainLength(Size size) { return direction == Direction.ROW ? size.width() : size.height(); }
+    private int mainLength(Size size) { return alongMain(size.width(), size.height()); }
 
-    private int mainEndInsets(Insets insets) { return direction == Direction.ROW ? insets.right() : insets.bottom(); }
+    private int mainEndInsets(Insets insets) { return alongMain(insets.right(), insets.bottom()); }
 
-    private int crossStartInsets(Insets insets) { return direction == Direction.ROW ? insets.top() : insets.left(); }
+    private int crossStartInsets(Insets insets) { return alongCross(insets.left(), insets.top()); }
 
-    private int crossLength(Size size) { return direction == Direction.ROW ? size.height() : size.width(); }
+    private int crossLength(Size size) { return alongCross(size.width(), size.height()); }
 
-    private int crossEndInsets(Insets insets) { return direction == Direction.ROW ? insets.bottom() : insets.right(); }
+    private int crossEndInsets(Insets insets) { return alongCross(insets.right(), insets.bottom()); }
+
+    /* INPUT */
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.mouseClicked(event)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.mouseReleased(event)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void mouseMoved(double mouseX, double mouseY)
+    {
+        this.children.forEach(child -> child.mouseMoved(mouseX, mouseY));
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.keyPressed(event)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean keyReleased(KeyEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.keyReleased(event)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean charTyped(CharacterEvent event)
+    {
+        for (Widget<?> child : children)
+        {
+            if (child.charTyped(event)) return true;
+        }
+        return false;
+    }
 
     /* GETTERS & SETTERS */
 
     public List<Widget<?>> children() { return children; }
-
-    public Direction direction() { return direction; }
 
     public JustifyContent justifyContent() { return justifyContent; }
 
@@ -336,49 +332,47 @@ public class ContainerWidget extends Widget<ContainerWidget>
 
     public Color color() { return color; }
 
-    public ContainerWidget children(Widget<?>... children)
+    public T children(Widget<?>... children)
     {
         Collections.addAll(this.children, children);
-        return this;
+        return self();
     }
 
-    public ContainerWidget direction(Direction direction)
-    {
-        this.direction = direction;
-        return this;
-    }
-
-    public ContainerWidget justifyContent(JustifyContent justifyContent)
+    public T justifyContent(JustifyContent justifyContent)
     {
         this.justifyContent = justifyContent;
-        return this;
+        return self();
     }
 
-    public ContainerWidget alignItems(AlignItems alignItems)
+    public T alignItems(AlignItems alignItems)
     {
         this.alignItems = alignItems;
-        return this;
+        return self();
     }
 
-    public ContainerWidget gap(int gap)
+    public T gap(int gap)
     {
         this.gap = gap;
-        return this;
+        return self();
     }
 
-    public ContainerWidget color(Color color)
+    public T color(Color color)
     {
         this.color = color;
-        return this;
+        return self();
     }
+
+    /* AXIS */
+
+    protected abstract int alongMain(int horizontal, int vertical);
+
+    protected abstract int alongCross(int horizontal, int vertical);
+
+    protected abstract Size sizeOf(int main, int cross);
+
+    protected abstract void applyBounds(Bounds bounds, int mainStart, int crossStart, int mainSize, int crossSize);
 
     /* HELPERS */
-
-    public enum Direction
-    {
-        ROW,
-        COLUMN
-    }
 
     public enum AlignItems
     {
