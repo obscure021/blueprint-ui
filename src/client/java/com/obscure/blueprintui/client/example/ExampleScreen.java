@@ -29,7 +29,7 @@ public class ExampleScreen extends BlueprintScreen
                             .padding(Insets.from(8, 2))
                             .textColor(Color.YELLOW)
                             .drawShadow(false)
-                            .backgroundColor(Color.RED), //
+                            .backgroundColor(Color.RED),
                         Row().children(
                             Button()
                                 .text("Increment")
