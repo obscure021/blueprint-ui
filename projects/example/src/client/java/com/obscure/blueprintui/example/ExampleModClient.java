@@ -16,24 +16,30 @@ public class ExampleModClient implements ClientModInitializer
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof TitleScreen)
             {
-                int demoTop = scaledHeight / 4 + 120;
-                int rowShift = 24;
-
+                // The Realms button is the bottom-most full-width button in the top menu stack.
+                AbstractWidget realms = null;
                 for (AbstractWidget widget : Screens.getWidgets(screen))
                 {
-                    if (widget.getY() >= demoTop)
+                    if (widget.getWidth() == 200 && widget.getX() == scaledWidth / 2 - 100
+                            && (realms == null || widget.getY() > realms.getY()))
                     {
-                        widget.setY(widget.getY() + rowShift);
+                        realms = widget;
                     }
                 }
 
-                Button demo = Button.builder(
-                                Component.literal("Blueprint Demo"),
-                                button -> client.setScreenAndShow(new ExampleScreen()))
-                        .bounds(scaledWidth / 2 - 100, demoTop, 200, 20)
-                        .build();
+                if (realms != null)
+                {
+                    // Shrink Realms to half width and drop the demo button into the freed half.
+                    realms.setWidth(98);
 
-                Screens.getWidgets(screen).add(demo);
+                    Button demo = Button.builder(
+                                    Component.literal("Demo"),
+                                    button -> client.setScreenAndShow(new ExampleScreen()))
+                            .bounds(scaledWidth / 2 + 2, realms.getY(), 98, 20)
+                            .build();
+
+                    Screens.getWidgets(screen).add(demo);
+                }
             }
         });
     }

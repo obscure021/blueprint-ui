@@ -5,8 +5,14 @@ import com.obscure.blueprintui.client.ui.core.Widget;
 import com.obscure.blueprintui.client.ui.geometry.Insets;
 import com.obscure.blueprintui.client.ui.widgets.ContainerWidget.AlignItems;
 import com.obscure.blueprintui.client.ui.widgets.ContainerWidget.JustifyContent;
+import com.obscure.blueprintui.client.ui.widgets.StackWidget.Alignment;
 import com.obscure.blueprintui.client.util.Color;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
+import org.lwjgl.glfw.GLFW;
 
 import static com.obscure.blueprintui.client.ui.widgets.Widgets.*;
 
@@ -24,26 +30,31 @@ public class ExampleScreen extends BlueprintScreen
                 .justifyContent(JustifyContent.CENTER)
                 .alignItems(AlignItems.CENTER)
                 .children(
-                    Label()
-                        .text(String.valueOf(counter))
-                        .padding(Insets.from(8, 2))
-                        .textColor(Color.YELLOW)
-                        .drawShadow(false)
-                        .backgroundColor(Color.RED),
+                    Stack()
+                        .color(Color.RED)
+                        .width(60 + 8 + 60)
+                        .alignment(Alignment.CENTER)
+                        .children(
+                            Label()
+                                .text(String.valueOf(counter))
+                                .margin(Insets.from(4))
+                                .textColor(Color.YELLOW)
+                                .drawShadow(false)
+                        ),
                     Row()
                         .margin(Insets.from(8, 0,0,0))
                         .gap(8)
                         .children(
                             Button()
-                                .width(50)
+                                .width(60)
                                 .text("Add")
                                 .onPress(() -> {
                                     counter++;
                                     rebuild();
                                 }),
                             Button()
-                                .width(50)
-                                .text("Reset")
+                                .width(60)
+                                .text("Reset (R)")
                                 .enabled(counter > 0)
                                 .onPress(() -> {
                                     counter = 0;
@@ -52,6 +63,16 @@ public class ExampleScreen extends BlueprintScreen
                     )
                 );
         //@formatter:on
+    }
+
+    @Override
+    public boolean keyReleased(@NonNull KeyEvent event)
+    {
+        if (event.key() == GLFW.GLFW_KEY_R) counter = 0;
+        else counter ++;
+        AbstractWidget.playButtonClickSound(Minecraft.getInstance().getSoundManager());
+        rebuild();
+        return super.keyReleased(event);
     }
 }
 /*
