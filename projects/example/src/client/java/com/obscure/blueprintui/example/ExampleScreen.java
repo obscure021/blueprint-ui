@@ -1,4 +1,4 @@
-package com.obscure.blueprintui.client.example;
+package com.obscure.blueprintui.example;
 
 import com.obscure.blueprintui.client.ui.core.BlueprintScreen;
 import com.obscure.blueprintui.client.ui.core.Widget;
@@ -24,24 +24,32 @@ public class ExampleScreen extends BlueprintScreen
                 .justifyContent(JustifyContent.CENTER)
                 .alignItems(AlignItems.CENTER)
                 .children(
-                        Label()
-                            .text(String.valueOf(counter))
-                            .padding(Insets.from(8, 2))
-                            .textColor(Color.YELLOW)
-                            .drawShadow(false)
-                            .backgroundColor(Color.RED),
-                        Row().children(
+                    Label()
+                        .text(String.valueOf(counter))
+                        .padding(Insets.from(8, 2))
+                        .textColor(Color.YELLOW)
+                        .drawShadow(false)
+                        .backgroundColor(Color.RED),
+                    Row()
+                        .margin(Insets.from(8, 0,0,0))
+                        .gap(8)
+                        .children(
                             Button()
-                                .text("Increment")
+                                .width(50)
+                                .text("Add")
                                 .onPress(() -> {
                                     counter++;
                                     rebuild();
-                                }), //
+                                }),
                             Button()
-                                .text("Disabled")
-                                .enabled(false)
-                                .margin(Insets.from(8, 0, 0, 0))
-                        )
+                                .width(50)
+                                .text("Reset")
+                                .enabled(counter > 0)
+                                .onPress(() -> {
+                                    counter = 0;
+                                    rebuild();
+                                })
+                    )
                 );
         //@formatter:on
     }

@@ -1,0 +1,89 @@
+plugins {
+	id 'net.fabricmc.fabric-loom'
+}
+
+// The example never depends on project(":core"): it consumes Blueprint UI as a published
+// Maven Local artifact, exactly like an external mod, so it can only reach the real
+// public surface of the library.
+group = "com.obscure.blueprintui.example"
+
+repositories {
+	// Maven Local is the ONLY source for the library's group: no remote repo is ever
+	// consulted for it (root allprojects repos are declared first and would otherwise
+	// be walked — and fail offline — before mavenLocal).
+	exclusiveContent {
+		forRepository { mavenLocal() }
+		filter { includeGroup "com.obscure.blueprintui" }
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"blueprint-ui-example" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
+	// Fabric Loader
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	// Fabric API
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Blueprint UI — the library under test, pulled from Maven Local. Same derived version
+	// as :core, so the republish wired below always feeds the artifact this build resolves.
+	// Loom 1.17 on MC 26.x does not remap mods, so this is a plain implementation dependency.
+	implementation "com.obscure.blueprintui:blueprintui:${project.version}"
+
+	annotationProcessor project(":processor")
+
+	testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.0"
+	testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.0"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.0"
+}
+
+// Republish the library before anything here resolves it, so build/runClient never
+// compile or launch against a stale Maven Local artifact.
+def publishLibrary = [":core:publishToMavenLocal", ":processor:publishToMavenLocal"]
+tasks.named("compileJava") { dependsOn publishLibrary }
+tasks.named("compileClientJava") { dependsOn publishLibrary }
+tasks.named("runClient") { dependsOn publishLibrary }
+
+test {
+	useJUnitPlatform()
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	// Loom attaches sourcesJar to a RemapSourcesJar task and to "build" when present.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+
+	from(rootProject.file("LICENSE")) {
+		rename { "${it}_$projectName" }
+	}
+}

@@ -1,0 +1,21 @@
+fabric-screen-api-v1 — adding widgets to vanilla screens (e.g. a title-screen button)
+Verified in: fabric_decompiled/sources/0.153.0+26.2/fabric-screen-api-v1/src/client/java/net/fabricmc/fabric/api/client/screen/v1/{ScreenEvents,Screens}.java
+
+ScreenEvents.AFTER_INIT : Event<AfterInit>
+  AfterInit.afterInit(Minecraft client, Screen screen, int scaledWidth, int scaledHeight)
+  Fires after a screen's init(); safe place to add widgets.
+
+Screens.getWidgets(Screen) -> List<AbstractWidget>   (MUTABLE — add/remove widgets here)
+Screens.getMinecraft(Screen) -> Minecraft
+  (getFont deprecated; use Screen.getFont())
+
+Pattern (title-screen button, no mixin needed):
+  ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+    if (screen instanceof TitleScreen) {
+      Button b = Button.builder(Component.literal("..."),
+                     btn -> client.setScreenAndShow(new MyScreen()))
+                 .bounds(w/2 - 100, h/4 + 120, 200, 20).build();
+      Screens.getWidgets(screen).add(b);
+    }
+  });
+Used by :example (ExampleModClient). TitleScreen = net.minecraft.client.gui.screens.TitleScreen.

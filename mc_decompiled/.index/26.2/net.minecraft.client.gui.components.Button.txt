@@ -1,0 +1,19 @@
+FQCN: net.minecraft.client.gui.components.Button (client)
+Verified in: mc_decompiled/sources/26.2/client_src/net/minecraft/client/gui/components/Button.java
+
+Builder pattern:
+  Button.builder(Component message, Button.OnPress onPress) -> Button.Builder
+  Builder.pos(int x, int y)
+  Builder.width(int w)
+  Builder.size(int w, int h)
+  Builder.bounds(int x, int y, int w, int h)
+  Builder.tooltip(@Nullable Tooltip)
+  Builder.createNarration(CreateNarration)
+  Builder.build() -> Button
+
+OnPress is a functional interface: void onPress(Button button).
+Button extends AbstractWidget (net.minecraft.client.gui.components.AbstractWidget).
+
+Example:
+  Button.builder(Component.literal("X"), b -> mc.setScreenAndShow(new MyScreen()))
+        .bounds(x, y, 200, 20).build();

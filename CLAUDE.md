@@ -1,4 +1,4 @@
-<!-- last updated: 2026-07-14 — tracks the codebase; refresh (and bump the date) when the workflow/doc layout below changes. -->
+<!-- last updated: 2026-07-18 — tracks the codebase; refresh (and bump the date) when the workflow/doc layout below changes. -->
 
 # CLAUDE.md
 
@@ -20,7 +20,8 @@ to the detailed sources of truth (keep those authoritative):
 
 - Minecraft `26.2`, Fabric (Loader `0.19.3`, API `0.153.0+26.2`, Loom `1.17-SNAPSHOT`), **Mojang mappings (never Yarn)**, **Java 25**. Gradle wrapper `9.5.1` (Loom 1.17 needs Gradle ≥ 9.5).
 - **Loom 1.17 on MC 26.x no longer remaps mods** (Mojang mappings ship deobfuscated) → mod deps use plain `implementation`, **not** `modImplementation`/`modApi`.
-- **Split source sets**: `src/main` (common) + `src/client` (client-only). This is a `client`-environment mod, so widgets/screens/the DSL runtime belong in `src/client`.
+- **Multi-module build** (one Gradle build, root `settings.gradle`): `projects/core` (the library), `projects/processor` (annotation processor), `projects/example` (example mod). The example **never** depends on `project(":core")` — it resolves the published `com.obscure.blueprintui:blueprintui` artifact from Maven Local like an external consumer; its compile/runClient tasks republish core + processor first automatically.
+- **Split source sets** (core and example): `src/main` (common) + `src/client` (client-only). These are `client`-environment mods, so widgets/screens/the DSL runtime belong in `src/client`.
 - Versioning is derived — `build.gradle` builds `v${mod_version}+mc-${minecraft_version}` from `gradle.properties` and `processResources` expands `${version}` into `fabric.mod.json`. Bump `mod_version`; never hardcode.
 - **Decompiled sources are fetched on demand, NOT git submodules** (both trees are gitignored). Populate once with `./tools.sh get_decomps`:
   - `mc_decompiled/sources/26.2/client_src/` — MC 26.2 **client** source, CFR-decompiled from the Mojang client jar. Client-only mod → **no `common_src`**. NOT produced by `./gradlew genSources`.
@@ -29,11 +30,14 @@ to the detailed sources of truth (keep those authoritative):
 ## Commands
 
 ```bash
-./gradlew build                       # compile + build the mod jar (Java 25)
-./gradlew runClient                   # launch the Minecraft client with the mod
+./gradlew build                       # compile + build every module (Java 25)
+./gradlew :core:runClient             # launch the MC client with the library only
+./gradlew :example:runClient          # republish core+processor to Maven Local, run the example mod
 ./gradlew test                        # JUnit 5 tests (must NOT load Minecraft)
 ./gradlew test --tests "com.obscure.blueprintui.SomeTest.method"   # single test
 ```
+
+Always qualify `runClient` with a module (`:core:` / `:example:`) — the bare task name now matches both and would launch two clients. After bumping `mod_version`, `:example` can't configure until the new version reaches Maven Local (Loom resolves at configuration time); bootstrap once with `./gradlew :core:publishToMavenLocal :processor:publishToMavenLocal --configure-on-demand`.
 
 ## How to work here (essentials)
 

@@ -1,0 +1,24 @@
+Cloth Config (AutoConfig) + Mod Menu — versions in this project (26.2)
+cloth-config-fabric 26.2.155, modmenu 20.0.1. Both are Mojang-mapped
+(net.minecraft.client.gui.screens.Screen), NOT intermediary — verified via
+javap on the resolved jars in ~/.gradle/caches.
+
+AutoConfig public API in 26.2.155 (SHRUNK):
+  AutoConfig.register(Class<T>, ConfigSerializer.Factory<T>) -> ConfigHolder<T>
+  AutoConfig.getConfigHolder(Class<T>) -> ConfigHolder<T>   (impl is ConfigManager<T>)
+  *** AutoConfig.getConfigScreen(Class, Screen) NO LONGER EXISTS. ***
+
+To build the AutoConfig screen now you must construct it yourself:
+  me.shedaniel.autoconfig.gui.ConfigScreenProvider<T>(ConfigManager<T>,
+      GuiRegistryAccess, Screen parent)  implements Supplier<Screen>
+  - ConfigManager: (ConfigManager<T>) AutoConfig.getConfigHolder(cls)
+  - GuiRegistryAccess: DefaultGuiRegistryAccess has the built-in field providers,
+    but the per-class registry (populated at register()) is NOT publicly reachable,
+    so a hand-built provider may not match what register() wired. Left unresolved.
+
+Mod Menu:
+  com.terraformersmc.modmenu.api.ConfigScreenFactory<S extends Screen> { S create(Screen parent); }
+  Entrypoint "modmenu" -> ModMenuApi.getModConfigScreenFactory().
+
+Project note: runtime ModMenuIntegration is a compiling placeholder (returns parent);
+finishing/removing ModMenu is deferred to the maintainer.

@@ -11,3 +11,12 @@ pluginManagement {
 
 // Should match your modid
 rootProject.name = 'blueprint-ui'
+
+include("core")
+project(":core").projectDir = file("projects/core")
+
+include("processor")
+project(":processor").projectDir = file("projects/processor")
+
+include("example")
+project(":example").projectDir = file("projects/example")

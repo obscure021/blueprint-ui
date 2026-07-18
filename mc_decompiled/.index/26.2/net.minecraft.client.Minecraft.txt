@@ -1,0 +1,5 @@
+FQCN: net.minecraft.client.Minecraft (client)
+Verified in: mc_decompiled/sources/26.2/client_src/net/minecraft/client/Minecraft.java
+
+Opening a screen (26.2 rename):
+  void setScreenAndShow(Screen screen)   <- use this; there is NO setScreen(Screen) in 26.2.
