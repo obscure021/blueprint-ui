@@ -1,4 +1,4 @@
-package com.obscure.blueprintui.client.renderer.widgets;
+package com.obscure.blueprintui.client.ui.widgets;
 
 public class Widgets
 {

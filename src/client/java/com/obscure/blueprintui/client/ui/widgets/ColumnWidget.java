@@ -1,7 +1,7 @@
-package com.obscure.blueprintui.client.renderer.widgets;
+package com.obscure.blueprintui.client.ui.widgets;
 
-import com.obscure.blueprintui.client.renderer.math.Bounds;
-import com.obscure.blueprintui.client.renderer.math.Size;
+import com.obscure.blueprintui.client.ui.geometry.Bounds;
+import com.obscure.blueprintui.client.ui.geometry.Size;
 
 public class ColumnWidget extends ContainerWidget<ColumnWidget>
 {

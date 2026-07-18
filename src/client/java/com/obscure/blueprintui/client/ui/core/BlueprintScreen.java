@@ -1,6 +1,5 @@
-package com.obscure.blueprintui.client.renderer.abstracts;
+package com.obscure.blueprintui.client.ui.core;
 
-import com.obscure.blueprintui.BlueprintUI;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;

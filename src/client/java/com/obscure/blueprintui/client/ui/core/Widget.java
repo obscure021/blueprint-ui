@@ -1,8 +1,8 @@
-package com.obscure.blueprintui.client.renderer.abstracts;
+package com.obscure.blueprintui.client.ui.core;
 
-import com.obscure.blueprintui.client.renderer.math.Bounds;
-import com.obscure.blueprintui.client.renderer.math.Insets;
-import com.obscure.blueprintui.client.renderer.math.Size;
+import com.obscure.blueprintui.client.ui.geometry.Bounds;
+import com.obscure.blueprintui.client.ui.geometry.Insets;
+import com.obscure.blueprintui.client.ui.geometry.Size;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
