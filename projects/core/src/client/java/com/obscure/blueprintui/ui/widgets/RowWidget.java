@@ -1,7 +1,7 @@
-package com.obscure.blueprintui.client.ui.widgets;
+package com.obscure.blueprintui.ui.widgets;
 
-import com.obscure.blueprintui.client.ui.geometry.Bounds;
-import com.obscure.blueprintui.client.ui.geometry.Size;
+import com.obscure.blueprintui.ui.geometry.Bounds;
+import com.obscure.blueprintui.ui.geometry.Size;
 
 public class RowWidget extends ContainerWidget<RowWidget>
 {

@@ -1,4 +1,4 @@
-package com.obscure.blueprintui.client.ui.annotations;
+package com.obscure.blueprintui.ui.annotations;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

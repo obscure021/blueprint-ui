@@ -1,4 +1,4 @@
-package com.obscure.blueprintui.client.ui.geometry;
+package com.obscure.blueprintui.ui.geometry;
 
 public final class Insets
 {

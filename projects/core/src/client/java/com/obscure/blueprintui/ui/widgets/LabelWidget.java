@@ -1,8 +1,8 @@
-package com.obscure.blueprintui.client.ui.widgets;
+package com.obscure.blueprintui.ui.widgets;
 
-import com.obscure.blueprintui.client.ui.core.Widget;
-import com.obscure.blueprintui.client.ui.geometry.Size;
-import com.obscure.blueprintui.client.util.Color;
+import com.obscure.blueprintui.ui.core.Widget;
+import com.obscure.blueprintui.ui.geometry.Size;
+import com.obscure.blueprintui.util.Color;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jetbrains.annotations.NotNull;

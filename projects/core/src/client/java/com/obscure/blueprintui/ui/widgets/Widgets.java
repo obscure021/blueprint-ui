@@ -1,4 +1,4 @@
-package com.obscure.blueprintui.client.ui.widgets;
+package com.obscure.blueprintui.ui.widgets;
 
 /**
  * Static-factory entry points for the built-in widgets. Import statically
@@ -11,7 +11,7 @@ package com.obscure.blueprintui.client.ui.widgets;
  * }</pre>
  *
  * <p>Hand-written for now. The {@code :processor} module and
- * {@link com.obscure.blueprintui.client.ui.annotations.RegisterWidget} are the
+ * {@link com.obscure.blueprintui.ui.annotations.RegisterWidget} are the
  * seed of generating these factories from the annotated widget classes later.
  */
 public final class Widgets

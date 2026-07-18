@@ -1,12 +1,12 @@
 package com.obscure.blueprintui.example;
 
-import com.obscure.blueprintui.client.ui.core.BlueprintScreen;
-import com.obscure.blueprintui.client.ui.core.Widget;
-import com.obscure.blueprintui.client.ui.geometry.Insets;
-import com.obscure.blueprintui.client.ui.widgets.ContainerWidget.AlignItems;
-import com.obscure.blueprintui.client.ui.widgets.ContainerWidget.JustifyContent;
-import com.obscure.blueprintui.client.ui.widgets.StackWidget.Alignment;
-import com.obscure.blueprintui.client.util.Color;
+import com.obscure.blueprintui.ui.core.BlueprintScreen;
+import com.obscure.blueprintui.ui.core.Widget;
+import com.obscure.blueprintui.ui.geometry.Insets;
+import com.obscure.blueprintui.ui.widgets.ContainerWidget.AlignItems;
+import com.obscure.blueprintui.ui.widgets.ContainerWidget.JustifyContent;
+import com.obscure.blueprintui.ui.widgets.StackWidget.Alignment;
+import com.obscure.blueprintui.util.Color;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.input.KeyEvent;
@@ -14,7 +14,7 @@ import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 import org.lwjgl.glfw.GLFW;
 
-import static com.obscure.blueprintui.client.ui.widgets.Widgets.*;
+import static com.obscure.blueprintui.ui.widgets.Widgets.*;
 
 public class ExampleScreen extends BlueprintScreen
 {

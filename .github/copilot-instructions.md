@@ -1,4 +1,4 @@
-<!-- last updated: 2026-07-14 -->
+<!-- last updated: 2026-07-18 -->
 
 * **Minecraft Version:** 26.2
 * **Mod Loader:** Fabric (Loader `0.19.3`, API `0.153.0+26.2`, Loom `1.17-SNAPSHOT`)
@@ -11,7 +11,10 @@ Do **not** browse the decompiled sources up front by default. Instead:
 
 1. **Implement first** using prior knowledge plus anything already captured in
    the local index/knowledge files (see below).
-2. **Check for compile errors:** run the Gradle build (`./gradlew build`).
+2. **Check for compile errors:** run the Gradle build (`./gradlew build`). After
+   bumping `mod_version`, that build (and any `:example` task) can't configure
+   until core+processor are re-published to Maven Local — run **`./fix.sh`** (repo
+   root) first, which publishes them and then runs the `:example` task.
 3. **Only if it does not compile** (or behavior is genuinely unclear), inspect
    the decompiled sources to find the exact Mojang-mapped API.
 4. **You do not need to verify the GUI or runtime behavior** — just make sure the

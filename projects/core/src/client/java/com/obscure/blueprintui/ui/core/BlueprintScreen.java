@@ -1,4 +1,4 @@
-package com.obscure.blueprintui.client.ui.core;
+package com.obscure.blueprintui.ui.core;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;

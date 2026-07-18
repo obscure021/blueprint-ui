@@ -20,7 +20,7 @@ import javax.lang.model.element.TypeElement;
 public final class WidgetProcessor extends AbstractProcessor
 {
     private static final String REGISTER_WIDGET =
-            "com.obscure.blueprintui.client.ui.annotations.RegisterWidget";
+            "com.obscure.blueprintui.ui.annotations.RegisterWidget";
 
     @Override
     public Set<String> getSupportedAnnotationTypes()

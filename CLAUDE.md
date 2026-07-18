@@ -35,9 +35,10 @@ to the detailed sources of truth (keep those authoritative):
 ./gradlew :example:runClient          # republish core+processor to Maven Local, run the example mod
 ./gradlew test                        # JUnit 5 tests (must NOT load Minecraft)
 ./gradlew test --tests "com.obscure.blueprintui.SomeTest.method"   # single test
+./fix.sh [task]                       # publish core+processor to Maven Local, then run :example:<task> (default runClient)
 ```
 
-Always qualify `runClient` with a module (`:core:` / `:example:`) — the bare task name now matches both and would launch two clients. After bumping `mod_version`, `:example` can't configure until the new version reaches Maven Local (Loom resolves at configuration time); bootstrap once with `./gradlew :core:publishToMavenLocal :processor:publishToMavenLocal --configure-on-demand`.
+Always qualify `runClient` with a module (`:core:` / `:example:`) — the bare task name now matches both and would launch two clients. After bumping `mod_version`, `:example` can't configure until the new version reaches Maven Local (Loom resolves at configuration time, before any `dependsOn` republish runs). Use **`./fix.sh [task]`** (repo root) — it does the two-pass bootstrap for you: publishes core+processor first, then runs `:example:<task>` (default `runClient`; extra args pass through to Gradle). Equivalent manual bootstrap: `./gradlew :core:publishToMavenLocal :processor:publishToMavenLocal --configure-on-demand`. Note the same config-time trap hits a bare `./gradlew build` after a bump (it configures `:example` too), so run `./fix.sh` — or the manual publish — first.
 
 ## How to work here (essentials)
 

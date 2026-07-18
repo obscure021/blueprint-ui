@@ -1,4 +1,4 @@
-package com.obscure.blueprintui.client.util;
+package com.obscure.blueprintui.util;
 
 public final class Color
 {
