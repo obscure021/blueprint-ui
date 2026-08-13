@@ -30,6 +30,9 @@ dependencies {
 	// Mod Menu
 	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
+	// Generates the Widgets factory from @RegisterWidget widgets
+	clientAnnotationProcessor project(":processor")
+
 	testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.0"
 	testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.0"
 	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.0"

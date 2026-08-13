@@ -1,5 +1,6 @@
 package com.obscure.blueprintui.ui.widgets;
 
+import com.obscure.blueprintui.ui.annotations.RegisterWidget;
 import com.obscure.blueprintui.ui.widgets.abstracts.ParentWidget;
 import com.obscure.blueprintui.ui.core.Widget;
 import com.obscure.blueprintui.ui.geometry.Bounds;
@@ -8,6 +9,7 @@ import com.obscure.blueprintui.ui.geometry.Size;
 
 import java.util.List;
 
+@RegisterWidget
 public class StackWidget extends ParentWidget<StackWidget>
 {
     private Alignment alignment = Alignment.TOP_LEFT;

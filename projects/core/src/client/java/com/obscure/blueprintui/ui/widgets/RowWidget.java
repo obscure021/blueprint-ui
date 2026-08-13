@@ -1,8 +1,10 @@
 package com.obscure.blueprintui.ui.widgets;
 
+import com.obscure.blueprintui.ui.annotations.RegisterWidget;
 import com.obscure.blueprintui.ui.geometry.Bounds;
 import com.obscure.blueprintui.ui.geometry.Size;
 
+@RegisterWidget
 public class RowWidget extends ContainerWidget<RowWidget>
 {
     @Override

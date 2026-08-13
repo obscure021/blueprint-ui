@@ -8,7 +8,9 @@ base {
 }
 
 dependencies {
-	implementation project(":core")
+	// Intentionally no dependency on :core. The @RegisterWidget annotation is referenced by
+	// its fully-qualified name (String), so this module compiles standalone — and :core can
+	// apply it as an annotationProcessor without a project dependency cycle.
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -1,5 +1,6 @@
 package com.obscure.blueprintui.ui.widgets;
 
+import com.obscure.blueprintui.ui.annotations.RegisterWidget;
 import com.obscure.blueprintui.ui.core.Widget;
 import com.obscure.blueprintui.ui.geometry.Bounds;
 import com.obscure.blueprintui.ui.geometry.Size;
@@ -15,6 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import org.jspecify.annotations.NonNull;
 
+@RegisterWidget
 public class ButtonWidget extends Widget<ButtonWidget>
 {
     public static final int DEFAULT_WIDTH = 150;
